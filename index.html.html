@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Interactive Website Wireframe</title>
+<style>
+:root{
+  --bg:#f4f1ec;--panel:#ffffff;--border:#d8d3c9;--line:#e6e2d9;
+  --text:#3a3733;--muted:#8a857c;--accent:#4a4640;--accent-light:#efece6;
+}
+*{box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);margin:0}
+.notice{background:#fff8e6;border-bottom:1px solid #e9dcae;color:#6b5b1e;font-size:12px;padding:8px 16px;text-align:center}
+header.top{background:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--border);text-align:center}
+header.top h1{font-size:16px;margin:0 0 8px}
+nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+nav button{background:none;border:1px solid var(--border);padding:7px 12px;border-radius:6px;cursor:pointer;font-size:12px;color:var(--text)}
+nav button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+nav .nav-sep{width:1px;background:var(--border);margin:4px 4px;align-self:stretch}
+nav button.nav-secondary{color:var(--muted);border-style:dashed;font-size:11px}
+nav button.nav-secondary.active{background:var(--muted);color:#fff;border-color:var(--muted)}
+.block.secondary{background:var(--accent-light);border-style:dashed}
+.page{display:none;padding:24px 12px 60px}
+.page.active{display:block}
+.phone{width:380px;max-width:94vw;background:var(--panel);border:2px solid var(--border);border-radius:20px;padding:16px;margin:0 auto;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.pagetitle{text-align:center;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.hero{height:130px;background:var(--accent-light);border:1px dashed var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;letter-spacing:.05em}
+.block{border:1px solid var(--line);border-radius:8px;padding:12px;margin:10px 0;background:#fff}
+.block-title{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:8px;font-weight:bold}
+.placeholder-line{height:8px;background:var(--line);border-radius:4px;margin:6px 0}
+.placeholder-line.short{width:55%}
+.placeholder-line.mid{width:80%}
+.img-ph{background:var(--accent-light);border:1px dashed var(--border);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:10px;text-align:center;padding:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:9px 16px;border-radius:6px;font-size:12px;border:none;cursor:pointer;margin-top:6px}
+.btn.ghost{background:none;border:1px solid var(--accent);color:var(--accent)}
+.avatar{width:46px;height:46px;border-radius:50%;background:var(--accent-light);border:1px dashed var(--border)}
+.avatars{display:flex;gap:10px}
+.stats{display:flex;gap:10px;text-align:center}
+.stat{flex:1}
+.stat b{display:block;font-size:16px}
+.stat span{font-size:10px;color:var(--muted)}
+.steps{counter-reset:step}
+.step{display:flex;gap:8px;align-items:flex-start;margin:8px 0}
+.step:before{counter-increment:step;content:counter(step);width:20px;height:20px;flex:none;background:var(--accent);color:#fff;border-radius:50%;font-size:11px;display:flex;align-items:center;justify-content:center}
+.faq-item{border-bottom:1px solid var(--line);padding:8px 0;cursor:pointer}
+.faq-q{display:flex;justify-content:space-between;font-size:12px;font-weight:bold}
+.faq-q span{color:var(--muted)}
+.faq-a{display:none;font-size:11px;color:var(--muted);margin-top:6px;line-height:1.5}
+.faq-item.open .faq-a{display:block}
+.faq-item.open .faq-q span{transform:rotate(45deg);display:inline-block}
+.check-item{display:flex;gap:6px;align-items:center;font-size:11px;margin:5px 0}
+.check-item:before{content:"✓";color:var(--accent);font-weight:bold}
+.footer-nav{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.footer-nav button{font-size:10px;padding:6px 9px;background:none;border:1px solid var(--line);border-radius:5px;cursor:pointer;color:var(--muted)}
+form.mockform label{font-size:11px;color:var(--muted);display:block;margin-top:8px}
+form.mockform input,form.mockform textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:8px;margin-top:4px;font-size:12px;background:#fafafa;font-family:inherit}
+form.mockform button{width:100%;margin-top:12px}
+.icon-row{display:flex;gap:8px;justify-content:center}
+.icon-ph{width:34px;height:34px;border-radius:50%;background:var(--accent-light);border:1px dashed var(--border);font-size:9px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.draft-title{font-size:15px;font-weight:bold;color:var(--text)}
+.draft-sub{font-size:11px;color:var(--muted);margin-top:4px}
+.draft-text{font-size:12px;color:var(--text);line-height:1.5;margin-bottom:8px}
+.draft-quote{font-size:12px;font-style:italic;color:var(--text);line-height:1.5}
+.draft-attr{font-size:11px;color:var(--muted);margin-top:4px}
+.draft-tag{display:inline-block;background:#fff8e6;color:#8a742b;font-size:9px;padding:2px 6px;border-radius:4px;margin-left:6px;vertical-align:middle}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>Interactive Website Wireframe</h1>
+  <nav>
+    <button data-nav="Home" onclick="showPage('Home')">Home</button>
+    <button data-nav="Bridal" onclick="showPage('Bridal')">Bridal</button>
+    <button data-nav="Portfolio" onclick="showPage('Portfolio')">Portfolio</button>
+    <button data-nav="About" onclick="showPage('About')">About</button>
+    <button data-nav="Contact" onclick="showPage('Contact')">Contact</button>
+    <span class="nav-sep"></span>
+    <button data-nav="Education" class="nav-secondary" onclick="showPage('Education')">Education</button>
+    <button data-nav="Brand_Partnerships" class="nav-secondary" onclick="showPage('Brand_Partnerships')">Brand Partnerships</button>
+  </nav>
+</header>
+
+<!-- ============ HOME ============ -->
+<section id="Home" class="page active">
+<div class="phone">
+<div class="pagetitle">Home</div>
+<div class="hero">
+  <div>
+    <div class="draft-title">Turning Hair Into Art</div>
+    <div class="draft-sub">Bridal & editorial hairstylist · PA, NJ, NY, DE + travel</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-title">Social Proof</div>
+  <div class="draft-text">As featured in real weddings across PA, NJ & NY — 136K+ community on Instagram</div>
+  <div class="grid3">
+    <div class="img-ph" style="height:36px">LOGO</div>
+    <div class="img-ph" style="height:36px">LOGO</div>
+    <div class="img-ph" style="height:36px">LOGO</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-title">Bridal Services</div>
+  <div class="draft-text">Bridal hair styling with flexible packages — trial, day-of, touch-ups & travel add-ons. Bridal team available for larger parties.</div>
+  <div class="grid2">
+    <div class="img-ph" style="height:46px">SERVICE</div>
+    <div class="img-ph" style="height:46px">SERVICE</div>
+  </div>
+  <button class="btn" onclick="showPage('Bridal')">View Bridal Services →</button>
+</div>
+
+<div class="block">
+  <div class="block-title">Portfolio Preview</div>
+  <div class="draft-text">Real brides, real results — updos, waves, half-up styles & more.</div>
+  <div class="grid3">
+    <div class="img-ph" style="height:46px">IMG</div>
+    <div class="img-ph" style="height:46px">IMG</div>
+    <div class="img-ph" style="height:46px">IMG</div>
+  </div>
+  <button class="btn ghost" onclick="showPage('Portfolio')">See Full Portfolio →</button>
+</div>
+
+<div class="block">
+  <div class="block-title">Testimonials</div>
+  <div class="draft-quote">"The style held up all night — dancing till 1am and it still looked perfect."</div>
+  <div class="draft-attr">— Vita L., 2024 bride</div>
+</div>
+
+<div class="block">
+  <div class="block-title">About Preview</div>
+  <div class="draft-text">Hi, I'm Yuliia — a hairstylist based in Newtown Square, PA. What started as a passion for making people feel beautiful became my full-time craft.</div>
+  <button class="btn ghost" onclick="showPage('About')">Read My Story →</button>
+</div>
+
+<div class="block">
+  <div class="block-title">Meet the Team</div>
+  <div class="avatars"><div class="avatar"></div><div class="avatar"></div><div class="avatar"></div></div>
+</div>
+
+<div class="block">
+  <div class="block-title">FAQ</div>
+  <div class="faq-item" onclick="this.classList.toggle('open')"><div class="faq-q">Do you travel for weddings? <span>+</span></div><div class="faq-a">Yes — based in PA, available across PA, NJ, NY, DE, and open to travel for the right fit.</div></div>
+  <div class="faq-item" onclick="this.classList.toggle('open')"><div class="faq-q">How do I book? <span>+</span></div><div class="faq-a">Fill out the inquiry form, we hop on a quick call, then lock in your date with a signed contract & deposit.</div></div>
+</div>
+
+<div class="block" style="text-align:center">
+  <div class="draft-text" style="text-align:center">Can't wait to work with you! Submit your request and let's see if we're a good fit.</div>
+  <button class="btn" onclick="showPage('Contact')">Get In Touch →</button>
+</div>
+
+<div class="block secondary">
+  <div class="block-title">Also On This Site</div>
+  <div class="draft-text">A hairstyling course for stylists, and brand partnership info for collaborations.</div>
+  <div class="grid2">
+    <button class="btn ghost" onclick="showPage('Education')">Education →</button>
+    <button class="btn ghost" onclick="showPage('Brand_Partnerships')">Brand Partnerships →</button>
+  </div>
+</div>
+
+<div class="footer-nav" id="footer-Home"></div>
+</div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="About" class="page">
+<div class="phone">
+<div class="pagetitle">About</div>
+<div class="hero">
+  <div>
+    <div class="draft-title">Hi, I'm Yuliia</div>
+    <div class="draft-sub">Hairstylist based in Newtown Square, PA</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-title">My Story</div>
+  <div class="draft-text">What started as a passion for making people feel beautiful turned into a full-time craft. Now I get to be part of some of the biggest days of my clients' lives.</div>
+</div>
+
+<div class="block">
+  <div class="block-title">Philosophy</div>
+  <div class="draft-text">Long-lasting, natural-looking styles — no stiff, over-sprayed curls. Just movement that holds up through dancing till 1am.</div>
+</div>
+
+<div class="block">
+  <div class="block-title">Achievements</div>
+  <div class="stats">
+    <div class="stat"><b>136K+</b><span>Community</span></div>
+    <div class="stat"><b>300+</b><span>Weddings Styled</span></div>
+    <div class="stat"><b>2025–26</b><span>Now Booking</span></div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-title">Meet the Team</div>
+  <div class="draft-text">Bridal team available for larger parties — trusted assistant stylists work alongside me on big wedding days.</div>
+  <div class="avatars"><div class="avatar"></div><div class="avatar"></div><div class="avatar"></div></div>
+</div>
+
+<div class="block">
+  <div class="block-title">Why Clients Choose Me</div>
+  <div class="check-item">Confident results — no trial required, I work from photos</div>
+  <div class="check-item">Styles built to last all night, every time</div>
+  <div class="check-item">Calm, reassuring presence on your wedding morning</div>
+</div>
+
+<div class="block" style="text-align:center">
+  <button class="btn" onclick="showPage('Contact')">Get In Touch →</button>
+</div>
+
+<div class="footer-nav" id="footer-About"></div>
+</div>
+</section>
+
+<!-- ============ BRIDAL ============ -->
+<section id="Bridal" class="page">
+<div class="phone">
+<div class="pagetitle">Bridal</div>
+<div class="hero">
+  <div>
+    <div class="draft-title">For the Brides Who...</div>
+    <div class="draft-sub">Want long-lasting, romantic, natural-looking hair</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-title">Services</div>
+  <div class="draft-text">Want a long-lasting hairstyle without tons of hairspray? A luxurious, voluminous look that fits your unique style? We'd be a perfect fit.</div>
+  <div class="grid2">
+    <div class="img-ph" style="height:46px">Bridal Hair</div>
+    <div class="img-ph" style="height:46px">Bridal Party</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-title">Packages</div>
+  <div class="draft-text">10 dates available for 2025 — inquire to get packages, read reviews & see if we're a perfect fit.</div>
+  <div class="grid3">
+    <div class="img-ph" style="height:56px">Bride Only<br>$—</div>
+    <div class="img-ph" style="height:56px">Bride + Party<br>$—</div>
+    <div class="img-ph" style="height:56px">Full Day<br>$—</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-title">Add-ons</div>
+  <div class="check-item">Trial run</div>
+  <div class="check-item">Hair extensions (BELLAMI partner — 15% off with code)</div>
+  <div class="check-item">Touch-ups throughout the day</div>
+</div>
+
+<div class="block">
+  <div class="block-title">Travel</div>
+  <div class="draft-text">Based in PA, available across PA, NJ, NY, DE — and open to travel for destination weddings.</div>
+</div>
+
+<div class="block">
+  <div class="block-title">Booking Process</div>
+  <div class="steps">
+    <div class="step">Inquire via form</div>
+    <div class="step">Consultation call</div>
+    <div class="step">Sign & pay deposit</div>
+    <div class="step">Confirmed!</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-title">Testimonials</div>
+  <div class="draft-quote">"I felt so confident just from seeing her work online — didn't even need a trial."</div>
+  <div class="draft-attr">— Demia S., bride</div>
+</div>
+
+<div class="block">
+  <div class="block-title">FAQ</div>
+  <div class="faq-item" onclick="this.classList.toggle('open')"><div class="faq-q">Do I need a trial? <span>+</span></div><div class="faq-a">Not required — I can match your desired look from reference photos alone.</div></div>
+  <div class="faq-item" onclick="this.classList.toggle('open')"><div class="faq-q">Do you require a deposit? <span>+</span></div><div class="faq-a">Yes, a signed contract & deposit locks in your date.</div></div>
+</div>
+
+<div class="block" style="text-align:center">
+  <div class="draft-text" style="text-align:center">Can't wait to work with you! Submit your request and let's see if we're a good fit.</div>
+  <button class="btn" onclick="showPage('Contact')">Book Now →</button>
+</div>
+
+<div class="footer-nav" id="footer-Bridal"></div>
+</div>
+</section>
+
+<!-- ============ PORTFOLIO ============ -->
+<section id="Portfolio" class="page">
+<div class="phone">
+<div class="pagetitle">Portfolio</div>
+<div class="hero">HERO</div>
+
+<div class="block">
+  <div class="block-title">Featured Weddings</div>
+  <div class="grid3"><div class="img-ph" style="height:46px">IMG</div><div class="img-ph" style="height:46px">IMG</div><div class="img-ph" style="height:46px">IMG</div></div>
+</div>
+<div class="block">
+  <div class="block-title">Hollywood Waves</div>
+  <div class="grid3"><div class="img-ph" style="height:46px">IMG</div><div class="img-ph" style="height:46px">IMG</div><div class="img-ph" style="height:46px">IMG</div></div>
+</div>
+<div class="block">
+  <div class="block-title">Updos</div>
+  <div class="grid3"><div class="img-ph" style="height:46px">IMG</div><div class="img-ph" style="height:46px">IMG</div><div class="img-ph" style="height:46px">IMG</div></div>
+</div>
+<div class="block">
+  <div class="block-title">Half-Up</div>
+  <div class="grid3"><div class="img-ph" style="height:46px">IMG</div><div class="img-ph" style="height:46px">IMG</div><div class="img-ph" style="height:46px">IMG</div></div>
+</div>
+<div class="block">
+  <div class="block-title">Editorial</div>
+  <div class="grid3"><div class="img-ph" style="height:46px">IMG</div><div class="img-ph" style="height:46px">IMG</div><div class="img-ph" style="height:46px">IMG</div></div>
+</div>
+<div class="block">
+  <div class="block-title">Destination Weddings</div>
+  <div class="grid3"><div class="img-ph" style="height:46px">IMG</div><div class="img-ph" style="height:46px">IMG</div><div class="img-ph" style="height:46px">IMG</div></div>
+</div>
+
+<div class="block" style="text-align:center">
+  <button class="btn" onclick="showPage('Contact')">Get In Touch →</button>
+</div>
+
+<div class="footer-nav" id="footer-Portfolio"></div>
+</div>
+</section>
+
+<!-- ============ EDUCATION ============ -->
+<section id="Education" class="page">
+<div class="phone">
+<div class="pagetitle">Education</div>
+<div class="hero">
+  <div>
+    <div class="draft-title">Learn the Technique</div>
+    <div class="draft-sub">The method behind long-lasting bridal styles</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-title">Course Overview</div>
+  <div class="draft-text">Not sure how to prep hair, choose extensions, or know if a style will hold? I've got you covered — this course breaks down my whole process.</div>
+</div>
+
+<div class="block">
+  <div class="block-title">Who It's For</div>
+  <div class="check-item">Stylists wanting to break into bridal work</div>
+  <div class="check-item">Assistants sharpening their finishing skills</div>
+</div>
+
+<div class="block">
+  <div class="block-title">What You'll Learn</div>
+  <div class="grid2">
+    <div class="check-item">Prep & sectioning</div>
+    <div class="check-item">Volume & texture</div>
+    <div class="check-item">Long-lasting finishing</div>
+    <div class="check-item">Working with brides</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-title">Results</div>
+  <div class="stats">
+    <div class="stat"><b>—</b><span>Students</span></div>
+    <div class="stat"><b>—</b><span>Avg. Rating</span></div>
+    <div class="stat"><b>—</b><span>Completion Rate</span></div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-title">Testimonials</div>
+  <div class="draft-quote">"Yuliia's technique changed how I approach bridal hair completely."</div>
+  <div class="draft-attr">— course student</div>
+</div>
+
+<div class="block">
+  <div class="block-title">FAQ</div>
+  <div class="faq-item" onclick="this.classList.toggle('open')"><div class="faq-q">Is this for beginners? <span>+</span></div><div class="faq-a">Best suited for stylists with some experience who want to specialize in bridal.</div></div>
+  <div class="faq-item" onclick="this.classList.toggle('open')"><div class="faq-q">Do I get lifetime access? <span>+</span></div><div class="faq-a">Yes — revisit the material anytime after enrolling.</div></div>
+</div>
+
+<div class="block" style="text-align:center">
+  <button class="btn" onclick="showPage('Contact')">Enroll Now →</button>
+</div>
+
+<div class="footer-nav" id="footer-Education"></div>
+</div>
+</section>
+
+<!-- ============ BRAND PARTNERSHIPS ============ -->
+<section id="Brand_Partnerships" class="page">
+<div class="phone">
+<div class="pagetitle">Brand Partnerships</div>
+<div class="hero">
+  <div>
+    <div class="draft-title">Let's Collaborate</div>
+    <div class="draft-sub">Bridal hairstylist & content creator, 136K+ community</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-title">About Me</div>
+  <div class="draft-text">I'm Yuliia — bridal hairstylist based in PA, sharing real bridal & everyday hair content with an engaged community.</div>
+</div>
+
+<div class="block">
+  <div class="block-title">Ways to Collaborate</div>
+  <div class="grid2">
+    <div class="img-ph" style="height:46px">Sponsored Post</div>
+    <div class="img-ph" style="height:46px">Product Review</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-title">Content Portfolio</div>
+  <div class="draft-text">Past example: hair-extension partnership with BELLAMI, featured across posts & reels.</div>
+  <div class="grid3"><div class="img-ph" style="height:46px">IMG</div><div class="img-ph" style="height:46px">IMG</div><div class="img-ph" style="height:46px">IMG</div></div>
+</div>
+
+<div class="block">
+  <div class="block-title">Previous Collaborations</div>
+  <div class="grid3"><div class="img-ph" style="height:40px">BELLAMI</div><div class="img-ph" style="height:40px">LOGO</div><div class="img-ph" style="height:40px">LOGO</div></div>
+</div>
+
+<div class="block">
+  <div class="block-title">Audience & Social Stats</div>
+  <div class="stats">
+    <div class="stat"><b>136K+</b><span>Followers</span></div>
+    <div class="stat"><b>—</b><span>Engagement</span></div>
+    <div class="stat"><b>—</b><span>Avg. Reach</span></div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-title">Testimonials</div>
+  <div class="draft-quote">"Yuliia's content consistently drives real engagement from an active bridal audience."</div>
+  <div class="draft-attr">— brand partner</div>
+</div>
+
+<div class="block" style="text-align:center">
+  <button class="btn" onclick="showPage('Contact')">Let's Work Together →</button>
+</div>
+
+<div class="footer-nav" id="footer-Brand_Partnerships"></div>
+</div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="Contact" class="page">
+<div class="phone">
+<div class="pagetitle">Contact</div>
+<div class="hero">
+  <div>
+    <div class="draft-title">Can't Wait to Work With You!</div>
+    <div class="draft-sub">Submit your request — let's see if we're a good fit</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-title">Dubsado Form</div>
+  <form class="mockform" onsubmit="event.preventDefault()">
+    <label>Name</label><input type="text" placeholder="Jane Doe">
+    <label>Email</label><input type="email" placeholder="jane@email.com">
+    <label>Event Date</label><input type="text" placeholder="MM/DD/YYYY">
+    <label>Message</label><textarea rows="3" placeholder="Tell me about your event..."></textarea>
+    <button class="btn" type="submit">Submit (Dubsado Form)</button>
+  </form>
+</div>
+
+<div class="block">
+  <div class="block-title">Contact Info</div>
+  <div class="draft-text">Based in Newtown Square, PA<br>Inquiries via the form above</div>
+</div>
+
+<div class="block">
+  <div class="block-title">Service Area</div>
+  <div class="draft-text">PA, NJ, NY, DE — open to travel for destination weddings</div>
+  <div class="img-ph" style="height:70px">MAP</div>
+</div>
+
+<div class="block">
+  <div class="block-title">Social Links</div>
+  <div class="icon-row">
+    <div class="icon-ph">IG</div>
+    <div class="icon-ph">FB</div>
+    <div class="icon-ph">TT</div>
+    <div class="icon-ph">PN</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-title">FAQ</div>
+  <div class="faq-item" onclick="this.classList.toggle('open')"><div class="faq-q">How fast do you respond? <span>+</span></div><div class="faq-a">Usually within 1–2 business days after you submit the inquiry form.</div></div>
+</div>
+
+<div class="footer-nav" id="footer-Contact"></div>
+</div>
+</section>
+
+<script>
+const pages = ["Home","Bridal","Portfolio","About","Contact","Education","Brand_Partnerships"];
+const labels = {Home:"Home",Bridal:"Bridal",Portfolio:"Portfolio",About:"About",Contact:"Contact",Education:"Education",Brand_Partnerships:"Brand Partnerships"};
+const secondaryPages = ["Education","Brand_Partnerships"];
+
+// build footer nav for every page
+pages.forEach(id=>{
+  const el = document.getElementById("footer-"+id);
+  if(!el) return;
+  pages.forEach(p=>{
+    const b = document.createElement("button");
+    b.textContent = labels[p];
+    if(secondaryPages.includes(p)) b.style.opacity = "0.65";
+    b.onclick = ()=>showPage(p);
+    el.appendChild(b);
+  });
+});
+
+function showPage(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("active", b.dataset.nav===id));
+  window.scrollTo({top:0, behavior:"instant"});
+}
+showPage("Home");
+</script>
+</body>
+</html>
